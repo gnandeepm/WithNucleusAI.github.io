@@ -1,7 +1,14 @@
+"use client";
+
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 
 export default function Footer() {
+    const pathname = usePathname();
+    // The homepage is a full-screen immersive experience with its own sign-off.
+    if (pathname === "/") return null;
+
     return (
         <footer data-site-footer className="w-full mt-auto">
             <div className="w-full h-px bg-black/[0.04] dark:bg-white/[0.03]" />

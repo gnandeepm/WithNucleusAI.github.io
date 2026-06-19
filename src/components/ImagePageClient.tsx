@@ -5,6 +5,7 @@ import { useTheme } from 'next-themes'
 import { motion } from 'framer-motion'
 import PerformanceVsEfficiencyApp from '@/components/performance-vs-efficiency/PerformanceVsEfficiencyApp'
 import { ArchitectureFlowchart } from '@/components/performance-vs-efficiency/components/architecture-flowchart'
+import NucleusImageBanner from '@/components/NucleusImageBanner'
 
 const EASE_OUT = [0.25, 0.46, 0.45, 0.94] as const
 
@@ -128,36 +129,21 @@ export default function ImagePageClient() {
     <div className="relative w-full min-h-screen overflow-hidden sm:-mt-48">
       <div className="fixed inset-0 bg-black -z-50" />
 
-      {/* Hero */}
-      <section className="min-h-screen flex flex-col items-center justify-center px-6 relative z-10">
-        <motion.h1
-          className="text-3xl sm:text-7xl lg:text-8xl font-bold tracking-[0.15em] sm:tracking-[0.20em] text-center text-white"
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1.2, ease: EASE_OUT }}
-        >
-          Nucleus Image
-        </motion.h1>
+      {/* Hero — retro Mac-window banner.
+          Top padding compensates for the page's -mt-48 pull and the fixed TopNav
+          on top, giving the banner room to breathe below the nav. */}
+      <section className="relative z-10 pt-24 sm:pt-56 lg:pt-64">
+        <NucleusImageBanner />
+      </section>
 
+      {/* Stats + CTAs — preserved from the original hero, re-placed below the banner */}
+      <section className="relative z-10 px-6 pt-10 sm:pt-14 pb-12 sm:pb-16">
         <motion.div
-          className="mt-6 sm:mt-8 flex items-center justify-center"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.5, duration: 1 }}
-        >
-          <div className="w-14 h-px bg-white/20" />
-        </motion.div>
-
-        <motion.div
-          className="mt-8 sm:mt-10 flex flex-col items-center gap-6 sm:gap-8"
+          className="flex flex-col items-center gap-6 sm:gap-8"
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.7, duration: 1, ease: EASE_OUT }}
         >
-          <span className="px-5 py-2 text-[10px] sm:text-xs tracking-[0.25em] uppercase font-light border border-white/20 text-white/60">
-            The 1st Sparse MoE Diffusion Transformer
-          </span>
-
           <span className="text-[9px] sm:text-[10px] tracking-[0.3em] uppercase font-light text-white/30">
             Leading Performance
           </span>
