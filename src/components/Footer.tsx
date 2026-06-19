@@ -1,7 +1,13 @@
+"use client";
+
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 
 export default function Footer() {
+    const pathname = usePathname();
+    if (pathname === "/") return null; // home has its own sign-off
+
     return (
         <footer data-site-footer className="w-full mt-auto">
             <div className="w-full h-px bg-black/[0.04] dark:bg-white/[0.03]" />

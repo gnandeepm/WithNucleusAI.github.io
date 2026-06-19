@@ -35,6 +35,7 @@ export default function ThemeToggle() {
 
     if (!mounted) return null;
     if (pathname === '/image') return null;
+    if (pathname === '/') return null; // home is dark-locked immersive
 
     const currentTheme = theme === "system" ? systemTheme : theme;
 

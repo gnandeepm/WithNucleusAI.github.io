@@ -34,6 +34,9 @@ export default function TopNav() {
     { href: '/image', label: 'Image' },
   ];
 
+  // The homepage is a full-screen immersive experience with its own chrome.
+  if (pathname === "/") return null;
+
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-1000 ${isVisible ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}

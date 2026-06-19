@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
 import "./globals.css";
-import { IBM_Plex_Mono, Inconsolata } from "next/font/google";
+import { IBM_Plex_Mono, Inconsolata, Instrument_Serif, Manrope, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import ScrollToTop from "@/components/ScrollToTop";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import ThemeToggle from "@/components/ThemeToggle";
@@ -21,6 +21,32 @@ const inconsolata = Inconsolata({
   variable: "--font-code",
 });
 
+// World-model reveal — restrained serif for emphasis, clean grotesque for the rest.
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: ["400"],
+  style: ["normal", "italic"],
+  variable: "--font-display",
+});
+
+const manrope = Manrope({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600"],
+  variable: "--font-sans",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-jbmono",
+});
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-grotesk",
+});
+
 export const viewport: Viewport = {
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#ffffff" },
@@ -30,11 +56,11 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://withnucleus.ai"),
-  title: "Nucleus AI - General Intelligence",
-  description: "Building the next generation of General Intelligence.",
+  title: "Nucleus — The first world model",
+  description: "Nucleus is the first true world model — it predicts the next moment, building a living understanding of the physical world it shares with you.",
   openGraph: {
-    title: "Nucleus AI",
-    description: "Building the next generation of General Intelligence.",
+    title: "Nucleus — The first world model",
+    description: "A model that predicts the next moment — aware of the world it lives in.",
     url: "https://withnucleus.ai",
     siteName: "Nucleus AI",
     images: [
@@ -56,7 +82,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${plexMono.variable} ${inconsolata.variable} text-black dark:text-white bg-white dark:bg-black flex flex-col items-center text-center min-h-screen m-0 p-0 overflow-x-hidden`}>
+      <body className={`${plexMono.variable} ${inconsolata.variable} ${instrumentSerif.variable} ${manrope.variable} ${jetbrainsMono.variable} ${spaceGrotesk.variable} text-black dark:text-white bg-white dark:bg-black flex flex-col items-center text-center min-h-screen m-0 p-0 overflow-x-hidden`}>
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"
