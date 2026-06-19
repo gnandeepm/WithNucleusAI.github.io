@@ -1,11 +1,11 @@
 import Nucleus from "@/components/home/Nucleus";
 
-// Abstract, monochrome, filmic clips scrubbed by scroll behind the editorial layout.
+// Bright, uplifting, MidJourney-beautiful clips crossfaded by scroll.
 const CLIPS = [
-  { src: "/videos/flow.mp4", poster: "/videos/flow.jpg" },
-  { src: "/videos/lattice.mp4", poster: "/videos/lattice.jpg" },
-  { src: "/videos/chrome.mp4", poster: "/videos/chrome.jpg" },
-  { src: "/videos/bloom.mp4", poster: "/videos/bloom.jpg" },
+  { src: "/videos/dawn.mp4", poster: "/videos/dawn.jpg" },
+  { src: "/videos/meadow.mp4", poster: "/videos/meadow.jpg" },
+  { src: "/videos/water.mp4", poster: "/videos/water.jpg" },
+  { src: "/videos/sky.mp4", poster: "/videos/sky.jpg" },
 ];
 
 export default function Home() {

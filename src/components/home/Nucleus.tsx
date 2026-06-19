@@ -107,13 +107,13 @@ function ScrollFilm({ clips }: { clips: Clip[] }) {
                             poster={c.poster}
                             muted loop playsInline autoPlay preload="auto"
                             className="absolute inset-0 w-full h-full object-cover"
-                            style={{ filter: "brightness(0.62) contrast(1.06) saturate(0.92)" }}
+                            style={{ filter: "brightness(0.9) contrast(1.02) saturate(1.16)" }}
                         />
                     </div>
                 ))}
             </div>
-            <div className="absolute inset-0 bg-black/25" />
-            <div className="absolute inset-0" style={{ background: "linear-gradient(to bottom, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0) 26%, rgba(0,0,0,0) 64%, rgba(0,0,0,0.66) 100%)" }} />
+            {/* light scrim — only top (nav) + bottom (headline) for contrast; centre stays bright */}
+            <div className="absolute inset-0" style={{ background: "linear-gradient(to bottom, rgba(0,0,0,0.42) 0%, rgba(0,0,0,0) 20%, rgba(0,0,0,0) 58%, rgba(0,0,0,0.4) 80%, rgba(0,0,0,0.66) 100%)" }} />
             <div className="grain-overlay" style={{ position: "fixed" }} />
         </div>
     );
